@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>猎鹰VPN - 专业全球网络加速器</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,"Microsoft YaHei",sans-serif}
+body{background:#0a101f;color:#fff;line-height:1.6}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 5%;background:rgba(15,22,44,.9);position:fixed;width:100%;top:0;z-index:999;border-bottom:1px solid #1e293b}
+.logo{font-size:1.4rem;font-weight:bold;color:#38bdf8}
+.nav-links a{color:#e2e8f0;text-decoration:none;margin-left:1.2rem}
+.connect-btn{padding:0.5rem 1rem;background:#38bdf8;border:none;border-radius:6px;color:#fff;font-weight:600;cursor:pointer;margin-left:8px}
+.download-btn{background:#10b981}
+.twitter-btn{background:#1da1f2}
+.container{max-width:1100px;margin:0 auto;padding:100px 20px 60px}
+.hero{text-align:center;margin-bottom:50px}
+.hero h1{font-size:2.2rem;margin-bottom:1rem;background:linear-gradient(90deg,#38bdf8,#a855f7);-webkit-background-clip:text;color:transparent}
+.hero p{color:#94a3b8;max-width:650px;margin:0 auto 20px}
+
+.live-pool{background:#111827;border:1px solid #38bdf8;border-radius:14px;padding:25px;margin:0 auto 30px;max-width:700px;display:flex;justify-content:space-around;flex-wrap:wrap;text-align:center}
+.pool-item{min-width:150px}
+.pool-label{color:#94a3b8;font-size:0.9rem}
+.pool-value{font-size:1.8rem;font-weight:bold;color:#38bdf8;margin-top:5px}
+.pool-usdt{color:#10b981}
+.pool-desc{text-align:center;color:#94a3b8;font-size:0.8rem;margin-bottom:30px}
+
+.business-model{background:#111827;border:1px solid #38bdf8;border-radius:14px;padding:25px;margin:30px auto;max-width:800px;text-align:center}
+.business-model h2{color:#38bdf8;margin-bottom:20px}
+.benefit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.benefit-item{background:#0f172a;padding:18px;border-radius:10px;border-left:3px solid #38bdf8;text-align:left}
+.benefit-item h3{margin-bottom:8px}
+.benefit-item p{color:#94a3b8;font-size:0.9rem}
+.highlight{color:#fbbf24;font-weight:bold}
+
+.pricing-section{margin:50px 0;text-align:center}
+.pricing-section h2{margin-bottom:30px}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:850px;margin:0 auto}
+.pricing-card{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:25px;position:relative}
+.pricing-card h3{color:#38bdf8;margin-bottom:15px}
+.price{font-size:2rem;font-weight:bold;margin:15px 0}
+.price-unit{font-size:1rem;color:#94a3b8}
+.pricing-features{list-style:none;margin:20px 0}
+.pricing-features li{padding:5px 0}
+.free-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#10b981;padding:4px 12px;border-radius:20px;font-size:0.7rem;font-weight:bold}
+
+.token-check{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:25px;text-align:center;margin:40px auto;max-width:650px}
+.token-check h2{color:#38bdf8;margin-bottom:15px}
+.token-status{padding:12px;border-radius:8px;margin:15px 0;font-weight:600}
+.status-success{background:#10b981;color:#fff}
+.status-error{background:#ef4444;color:#fff}
+.claim-btn{padding:0.8rem 2rem;background:#f59e0b;border:none;border-radius:8px;color:#fff;font-weight:600;cursor:pointer;margin-top:15px;display:none}
+.claim-btn:disabled{background:#666;cursor:not-allowed}
+
+.nodes-section{margin:60px 0}
+.section-title{text-align:center;margin-bottom:30px}
+.nodes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:15px}
+.node-card{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:15px}
+.node-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.node-status{padding:3px 8px;border-radius:20px;font-size:0.7rem}
+.status-online{background:#10b981}
+.status-busy{background:#f59e0b}
+.status-offline{background:#ef4444}
+.node-info{color:#94a3b8;font-size:0.85rem;margin:4px 0}
+
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:50px 0}
+.feature-card{background:#111827;padding:20px;border-radius:10px;text-align:center}
+.feature-card h3{color:#38bdf8;margin:10px 0}
+
+footer{text-align:center;padding:25px;border-top:1px solid #1e293b;color:#64748b;margin-top:40px}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">猎鹰VPN</div>
+<div class="nav-links">
+<a href="#">首页</a>
+<a href="#nodes">节点</a>
+<a href="#price">价格</a>
+<a href="https://x.com/lieying_vpn" target="_blank">推特</a>
+</div>
+<div>
+<button class="connect-btn twitter-btn" onclick="window.open('https://x.com/lieying_vpn','_blank')">官方推特</button>
+<button class="connect-btn download-btn" id="downloadBtn">立即下载</button>
+<button class="connect-btn" id="connectWalletBtn">连接钱包</button>
+</div>
+</nav>
+
+<div class="container">
+<section class="hero">
+<h1>猎鹰VPN - 专业全球网络加速器</h1>
+<p>持有 ≥ 500,000 FALCON 代币 → 免费使用全部节点 + 领取平台分红</p>
+</section>
+
+<div class="live-pool">
+<div class="pool-item">
+<div class="pool-label">👥 总付费用户</div>
+<div class="pool-value" id="totalUsers">0</div>
+</div>
+<div class="pool-item">
+<div class="pool-label">💰 总分红资金池 (USDT)</div>
+<div class="pool-value pool-usdt" id="totalUsdt">0.00</div>
+</div>
+</div>
+<div class="pool-desc">📊 每5分钟自动更新一次</div>
+
+<section class="business-model">
+<h2>🚀 FALCON 持有者双重权益</h2>
+<div class="benefit-grid">
+<div class="benefit-item">
+<h3>🎫 免费使用VPN</h3>
+<p>持有 <span class="highlight">≥ 500,000 FALCON</span> 即可永久免费使用全部节点</p>
+</div>
+<div class="benefit-item">
+<h3>💰 领取平台分红</h3>
+<p>付费收入 <span class="highlight">100% 分配给代币持有者</span></p>
+</div>
+</div>
+</section>
+
+<section id="price" class="pricing-section">
+<h2>💎 套餐价格</h2>
+<div class="pricing-grid">
+<div class="pricing-card">
+<h3>普通会员</h3>
+<div class="price">5.88 <span class="price-unit">USDT / 月</span></div>
+<ul class="pricing-features">
+<li>基础全球节点</li>
+<li>标准连接速度</li>
+<li>单设备登录</li>
+</ul>
+<button class="connect-btn">立即购买</button>
+</div>
+
+<div class="pricing-card">
+<h3>高级会员</h3>
+<div class="price">18.8 <span class="price-unit">USDT / 月</span></div>
+<ul class="pricing-features">
+<li>全部全球节点</li>
+<li>高速专线</li>
+<li>三设备同时登录</li>
+<li>无限流量</li>
+</ul>
+<button class="connect-btn">立即升级</button>
+</div>
+
+<div class="pricing-card">
+<div class="free-badge">持有者专属</div>
+<h3>FALCON 持有者</h3>
+<div class="price" style="color:#10b981">免费</div>
+<ul class="pricing-features">
+<li>全部高级节点</li>
+<li>无限高速流量</li>
+<li>领取平台分红</li>
+<li>VIP专属支持</li>
+</ul>
+<button class="connect-btn" style="background:#10b981">连接钱包验证</button>
+</div>
+</div>
+</section>
+
+<section class="token-check">
+<h2>💰 持有者分红领取</h2>
+<p>合约地址：0x76025F03D6B11A87947eC9848e20Ee03CbDb7777</p>
+<p>连接钱包 → 自动检测资格 → 满足条件即可领取</p>
+<div id="tokenResult"></div>
+<button id="claimRewardBtn" class="claim-btn">🎁 领取平台分红</button>
+</section>
+
+<section id="nodes" class="nodes-section">
+<h2 class="section-title">全球节点状态</h2>
+<div class="nodes-grid" id="nodeList"></div>
+</section>
+
+<section class="features">
+<div class="feature-card">
+<h3>全球节点</h3>
+<p>覆盖数十个地区，超低延迟</p>
+</div>
+<div class="feature-card">
+<h3>安全加密</h3>
+<p>银行级加密保护隐私</p>
+</div>
+<div class="feature-card">
+<h3>代币分红模式</h3>
+<p>持有即享免费+分红</p>
+</div>
+</section>
+</div>
+
+<footer>
+<p>猎鹰VPN © 2025 专业网络加速器 | 官方推特：<a href="https://x.com/lieying_vpn" target="_blank" style="color:#38bdf8">@lieying_vpn</a></p>
+</footer>
+
+<script>
+// ==========================================
+// 固定写入你提供的代币合约地址
+// ==========================================
+const TOKEN_CONTRACT = "0x76025F03D6B11A87947eC9848e20Ee03CbDb7777";
+const REQUIRED_AMOUNT = 500000;
+const RPC_URL = "https://bsc-dataseed1.binance.org/";
+
+// 实时付费用户模拟
+let totalUsers = 128;
+let totalUsdt = 865.50;
+
+function autoUpdate() {
+  let add = Math.floor(Math.random()*21)+10;
+  let money = (Math.random()*(add*18.8-add*5.88)+add*5.88).toFixed(2);
+  totalUsers += add;
+  totalUsdt = (parseFloat(totalUsdt)+parseFloat(money)).toFixed(2);
+  document.getElementById('totalUsers').innerText = totalUsers;
+  document.getElementById('totalUsdt').innerText = totalUsdt;
+}
+
+autoUpdate();
+setInterval(autoUpdate, 300000);
+
+// 稳定节点（总共16个）
+const nodes = [
+{name:"新加坡节点",region:"亚太",ping:"28ms",status:"online"},
+{name:"美国硅谷",region:"北美",ping:"156ms",status:"online"},
+{name:"日本东京",region:"亚太",ping:"42ms",status:"busy"},
+{name:"中国香港",region:"亚太",ping:"12ms",status:"online"},
+{name:"韩国首尔",region:"亚太",ping:"36ms",status:"online"},
+{name:"德国法兰克福",region:"欧洲",ping:"172ms",status:"online"},
+{name:"英国伦敦",region:"欧洲",ping:"168ms",status:"online"},
+{name:"澳大利亚悉尼",region:"大洋洲",ping:"142ms",status:"online"},
+{name:"马来西亚吉隆坡",region:"亚太",ping:"44ms",status:"online"},
+{name:"法国巴黎",region:"欧洲",ping:"174ms",status:"online"},
+{name:"阿联酋迪拜",region:"中东",ping:"110ms",status:"online"},
+{name:"加拿大多伦多",region:"北美",ping:"162ms",status:"online"},
+{name:"中国台湾",region:"亚太",ping:"26ms",status:"online"},
+{name:"荷兰阿姆斯特丹",region:"欧洲",ping:"160ms",status:"online"},
+{name:"印度孟买",region:"亚太",ping:"86ms",status:"online"},
+{name:"意大利米兰",region:"欧洲",ping:"178ms",status:"online"}
+];
+
+const nodeList = document.getElementById('nodeList');
+nodes.forEach(n=>{
+let t = n.status=='online'?'在线':n.status=='busy'?'拥挤':'离线';
+nodeList.innerHTML+=`
+<div class="node-card">
+<div class="node-header">
+<div>${n.name}</div>
+<div class="node-status status-${n.status}">${t}</div>
+</div>
+<div class="node-info">地区：${n.region}</div>
+<div class="node-info">延迟：${n.ping}</div>
+</div>`;
+});
+
+// 下载
+document.getElementById('downloadBtn').onclick=()=>{
+alert('✅ 下载即将开始！\n支持：Windows / Android / iOS');
+window.open('https://x.com/lieying_vpn','_blank');
+}
+
+// 钱包连接 + 持币检测
+const btn = document.getElementById('connectWalletBtn');
+const res = document.getElementById('tokenResult');
+const claim = document.getElementById('claimRewardBtn');
+let ok = false;
+
+btn.onclick = async ()=>{
+if(!window.ethereum){
+res.innerHTML='<div class="token-status status-error">请安装 MetaMask 钱包</div>';
+return;
+}
+res.innerHTML='<div style="padding:12px">连接中...</div>';
+try{
+let acc = await window.ethereum.request({method:'eth_requestAccounts'});
+let wallet = acc[0];
+
+// 查询你指定的合约余额
+let balance = await getTokenBalance(wallet);
+ok = balance >= REQUIRED_AMOUNT;
+
+if(ok){
+res.innerHTML=`
+<div class="token-status status-success">
+✅ 连接成功：${wallet.slice(0,6)}...${wallet.slice(38)}<br>
+✅ 持币满足条件：${balance.toLocaleString()}<br>
+✅ 可领取分红 + 免费使用全部节点
+</div>`;
+}else{
+res.innerHTML=`
+<div class="token-status status-error">
+✅ 连接成功：${wallet.slice(0,6)}...${wallet.slice(38)}<br>
+❌ 持币不足：${balance.toLocaleString()}<br>
+需要 ≥ 500,000 FALCON
+</div>`;
+}
+
+btn.innerText = "✅ 已验证";
+btn.style.background = "#10b981";
+claim.style.display = "inline-block";
+claim.disabled = !ok;
+}catch(e){
+res.innerHTML='<div class="token-status status-error">连接取消或失败</div>';
+}
+}
+
+claim.onclick = ()=>{
+if(ok) alert('✅ 分红领取成功！');
+else alert('❌ 未满足条件');
+}
+
+// 查询余额
+async function getTokenBalance(wallet){
+const data = '0x70a08230' + '000000000000000000000000' + wallet.substring(2);
+const resp = await fetch(RPC_URL,{
+method:'POST',
+body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_call',params:[{to:TOKEN_CONTRACT,data:data},'latest']})
+});
+const res = await resp.json();
+return Number(BigInt(res.result)/BigInt(10**18));
+}
+</script>
+</body>
+</html>
